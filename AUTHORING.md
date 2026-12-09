@@ -78,7 +78,7 @@ write LaTeX normally (`$\frac{1}{2}$`). That is why long text belongs in `.md` f
 }
 ```
 
-`"icon"` (optional) picks the sidebar icon: `math`, `chem`, `physics`, `book` or `code`.
+`"icon"` (optional) picks the sidebar icon: `math`, `chem`, `physics`, `book`, `code` or `circuit` (a chip, for electrical and computer engineering).
 
 **Adding a course:** create `courses/<id>/course.json` and its lesson folders, and add the id to `"courses"` in
 `mindgate.json` (that list sets which courses the app shows, in order). **Removing a course:** take its id out of

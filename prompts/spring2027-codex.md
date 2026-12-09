@@ -95,7 +95,9 @@ Rules:
 > - **Verilog `editor` blocks** (`"language": "verilog"`) for any HDL in the course: a module plus a testbench that
 >   prints a truth table or dumps a waveform (§4.1). Starter code with `// TODO`, and the full solution in a
 >   `worked_example`.
-> - `figure` blocks for circuit diagrams and K-maps. Draw them as SVG files in the lesson folder.
+> - `figure` blocks for circuit diagrams. Draw them as SVG files in the lesson folder.
+> - Interactive ` ```kmap `, ` ```truthtable `, ` ```bits ` and ` ```wave ` blocks (AUTHORING.md §2.1) in explanations
+>   and worked examples: K-maps students can click, truth tables, two's complement, and flip-flop timing diagrams.
 >
 > If the syllabus shows the course uses a different HDL or tool, tell me in the plan.
 
@@ -114,7 +116,8 @@ Rules:
 >   - "Which line has the bug?" (`choice` with `explanations`);
 >   - "What is `x` after this loop?" (`number`, with `vars`).
 > - **`radix` answers** for bitwise operators, masks, `0x` literals, `sizeof` and integer overflow (`bits`, `signed`).
-> - Pointers and memory: ask for values and addresses step by step, with tables in the `md`.
+> - Pointers and memory: ask for values and addresses step by step. Draw the memory with ` ```memory ` blocks
+>   (AUTHORING.md §2.1), and use ` ```bits ` for bitwise operators and masks.
 >
 > Only use the C standard and libraries the course uses, and make every program compile with plain `cc` (no extra
 > flags).
@@ -135,7 +138,10 @@ Rules:
 > - `choice` with `explanations` for "which test shows convergence";
 > - `interval` for the interval of convergence;
 > - `formula` for Taylor polynomials;
-> - `vars` everywhere, so every integral has fresh numbers.
+> - `vars` everywhere, so every integral has fresh numbers;
+> - ` ```graph ` blocks (AUTHORING.md §2.1) in explanations: Riemann sums with an `n` slider, areas between curves,
+>   volumes' cross-sections as shaded regions, `seq … | sums` for series, Taylor polynomials against the function,
+>   and `parametric` / `r = …` curves.
 >
 > Add an `exam` callout in every lesson saying how my exams test it (calculator rules from the syllabus).
 
@@ -149,7 +155,9 @@ Rules:
 >   attempt has new numbers.
 > - **`vector` answers** for forces, velocities, displacements and momenta (`<3, -4> m/s` or `3i - 4j`), with `units`.
 > - `formula` for symbolic answers ("find a in terms of m, g and θ").
-> - `figure` blocks with SVG free-body diagrams and motion sketches in the lesson folder.
+> - ` ```fbd ` / ` ```vectors ` blocks (AUTHORING.md §2.1) for free-body diagrams and vector addition, and ` ```graph `
+>   blocks with sliders for x–t, v–t and a–t graphs. Use `figure` SVGs only for scenes these can't draw (ramps,
+>   pulleys).
 > - `formulas` sheets per unit that match the equation sheet my exams allow (check the syllabus).
 >
 > Each worked example follows the same steps:

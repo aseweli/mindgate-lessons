@@ -58,6 +58,34 @@ Inside text:
 **JSON escaping:** inside a JSON string every backslash is doubled: `"$\\frac{1}{2}$"`, `"$\\ce{H2O}$"`. In `.md` files you
 write LaTeX normally (`$\frac{1}{2}$`). That is why long text belongs in `.md` files.
 
+### 2.1 Interactive visuals
+
+A fenced code block with one of these languages, anywhere in Markdown text, becomes an interactive picture. Write
+them in `.md` files (one item per line; expressions are plain: `3x^2 - 2x`, `sin(x)`, `e^(-x)`, `sqrt(x)`, `pi`).
+Use them where moving something teaches more than a static figure; keep `figure` blocks for circuit schematics and
+other drawings. Never put the answer to a graded problem in a visual on the same page.
+
+| Block | Lines it takes | Good for |
+| --- | --- | --- |
+| ` ```graph ` | `y = x^2 \| label`, `v(t) = 3t - 2`, `x = 2`, `point (1, 0) P`, `shade f from a to b`, `shade f and g from a to b`, `tangent f at a`, `riemann f from 0 to 2 n = 6 mid`, `parametric (cos(t), sin(t)) for t from 0 to 2pi`, `r = 1 + cos(theta)`, `seq 1/n^2 from 1 to 20 \| sums`, `slider a = 1 from 0 to 5 step 0.1`, `x: -2..5`, `y: -3..6`, `xlabel: t (s)`, `ylabel: v (m/s)`, `title: …` | MATH: areas, Riemann sums, tangents, series, polar/parametric. PHYS: x–t, v–t, a–t graphs (sliders for v₀, a) |
+| ` ```kmap ` | `F = A'B + AB'C` or `F(A,B,C,D) = m(0,2,5,7) + d(1)`; optional `vars A B C D` | ECE 2372: K-maps (2–4 variables; clickable cells, minimal SOP/POS and groups) |
+| ` ```truthtable ` | one or more `F = …` lines (`'` NOT, juxtaposition or `*` AND, `+` OR, `^` XOR; names like `Cin` work) | ECE 2372: truth tables, adders, muxes |
+| ` ```bits ` | `-5 bits 8 signed`, `0x3F bits 8` | ECE 2372 / 2305: binary, hex, two's complement, masks |
+| ` ```wave ` | `clk: 01010101`, `D: 0.11.0..` (`.` repeats), `count[3:0]: 0 1 2 3`, `x`/`z` | ECE 2372: timing diagrams for flip-flops and counters |
+| ` ```vectors ` | `A = <3, 4>`, `B = 5 @ 30` (degrees), `C = A + B \| resultant`, `units m`; add `body` for a free-body diagram (or use ` ```fbd `) | PHYS 1408: vector addition, components, free-body diagrams with the net force |
+| ` ```memory ` | one C declaration per line: `int x = 5`, `int a[3] = {1, 2, 3}`, `int *p = &x`, `int *q = &a[1]`, `char *s = NULL`; `@ 0x7ffc1000` sets an address | ECE 2305: pointers, arrays and addresses |
+| ` ```lewis ` | JSON `{"atoms": [{"el": "O", "lp": 2}, …], "bonds": [[0, 1, 2], …], "charge": 0}` | chemistry (same as `lewis_demo`) |
+
+Example (in a `.md` file):
+
+````
+```graph
+slider a = 1 from -2 to 2 step 0.1
+y = x^2
+tangent x^2 at a
+```
+````
+
 ---
 
 ## 3. course.json (already written for both courses; edit only to add lessons or fix dates)

@@ -287,6 +287,37 @@ student's entry matches that wrong answer, checked the same way as the real answ
 | `coefficients` | `values`: [ints] | `lowest` (default true) | `1, 5, 3, 4` | proportional; lowest whole numbers |
 | `econfig` | `value`, e.g. `"[Ar]3d5 4s1"` | | `[Ar]4s1 3d5` or the full form | same subshell filling (any order, noble-gas core expanded) |
 | `lewis` | `formula` and `structures`, or `"mode": "rules"` | `charge`, `allow`, `palette`, `start`, `mismatch_message`, `min_formal_charge` | builds it in the Lewis editor | §8 |
+| `boolean` | `value` (Boolean expression, e.g. `"A'B + AB'"`) | `vars`: `["A", "B", "Cin"]` (default: the variables of `value`), `form`: `sop` / `pos` / `minimal` | `A'B + A*B'`, `(A+B)(A'+B')`, `A ^ B` | truth table over all variables (at most 8) |
+| `radix` | `value` (integer expression, or a string like `"0x3F"`), `base` (2, 8, 10 or 16: the base to answer in) | `bits` (fixed width), `signed` (two's complement, needs `bits`), `prefix`: `optional` (default) / `required` / `forbidden` | `0b1011`, `3Fh`, `1011 0110`, `1011_2`, `(3F)_16` | the integer; with `bits`, the exact digit count and bit pattern |
+| `vector` | `value`: list of 2 or 3 component expressions, e.g. `["3", "-4"]` | `units`, `tol` (default 0.001 relative), `dims` (2 or 3, default length of `value`) | `<3, -4>`, `(3, -4, 0)`, `3i - 4j`, `-4j + 3i`, `<3, -4> m/s` | each component within tolerance; units converted as for `quantity` |
+
+**Boolean answers (ECE 2372).** `value` is written in the student syntax. NOT is postfix `'` (`A'`, `(A+B)'`) or prefix `~`, `!`, `¬`, `not`;
+AND is `*`, `&`, `·`, `∧`, `and`, or juxtaposition (`AB`); OR is `+`, `|`, `∨`, `or`; XOR is `^`, `⊕`, `xor`; XNOR is `⊙`, `xnor`; the
+constants are 0 and 1. Precedence: NOT, then AND, then XOR, then OR; parentheses group. Equivalent expressions are all accepted (checked by
+truth table, so `A + AB` equals `A`); a wrong answer is told one input row where it differs. Juxtaposition: when every variable is one letter
+(`A`, `B`, `x1`), `ABC` means A·B·C and `AB'` means A·B'. If any variable has several letters (`Cin`, `Sum`), list **all** the variables in
+`vars`; the student's letters are then split greedily against those names (`CinA` is Cin·A), and a name that isn't listed is reported.
+`form`: `"sop"` (an OR of AND terms of literals; NOT only on single variables) and `"pos"` (an AND of OR terms) accept only that shape, with
+the message "equivalent, but not in ... form" otherwise; `"minimal"` is sum of products with no more literals than `value` (so write `value`
+as a minimal SOP). The live preview draws NOT as an overline and XOR as ⊕. More than 8 variables is an authoring error.
+
+**Radix answers (ECE 2372, ECE 2305).** `base` is the base the student must answer in. `value` is an integer expression using the problem
+variables; `0x3F`, `0b1011` and `0o17` literals are allowed inside it (no bitwise operators: compute those into a variable with `expr`).
+The student may use `0b`/`0o`/`0x` prefixes, `b`/`o`/`h`/`d` suffixes (`1011b`, `3Fh`), subscripts (`1011_2`, `3F_{16}`, `(3F)_16`), spaces or
+`_` between digit groups, and either letter case. A trailing `_2`, `_8`, `_10` or `_16` is the base, any other `_digits` is a group separator.
+If the base the student states is not `base` but the value is right, they are told "Right value, but give it in base N"; digits that don't
+exist in the base are named. `bits` fixes the width for bases 2, 8 and 16: the answer must have exactly that many bits (8 bits is 8 binary
+digits, 2 hex digits, 3 octal digits) and fit in it; for base 10 it only limits the range. With `"signed": true` the value may be negative and
+the expected answer is its two's complement pattern (`-5`, `bits` 8, `base` 2 expects `11111011`; a minus sign is rejected); without
+`signed` a negative `value` with `bits` is an authoring error. `prefix`: `"required"` demands `0b`/`0o`/`0x` (use for "write the C literal"),
+`"forbidden"` rejects it (use for "write the digits"); base 10 has no prefix.
+
+**Vector answers (PHYS 1408).** Components are expressions in the problem variables, like `number` answers. The student may write
+`<3, -4>`, `⟨3, -4⟩`, `(3, -4, 0)`, `[3, -4]`, or `3i - 4j + 2k` in any order (also `i^`, `î`; a missing component is 0), with expressions
+for the numbers (`sqrt(2)/2`, `5cos(pi/6)`; angles are radians, degrees are not supported). With `units`, units go after the vector
+(`<3, -4> m/s`, `(3i - 4j) m/s`) and are converted as for `quantity`; leaving them out is marked wrong ("Include units"). `dims` is the
+number of components the student must give (a shorter `value` is padded with 0). Wrong answers say which component is off ("The y-component
+is wrong", or "has the wrong sign" when it is exactly the negative) and wrong component counts are reported.
 
 Units known to `quantity`: g kg mg µg, L mL, mol mmol, M (mol/L), atm torr mmHg Pa kPa bar psi, J kJ cal kcal Cal eV,
 K and °C (temperature: only K ↔ °C conversion), m cm mm nm pm Å, s min h, Hz, amu/u/Da, C, V, W, N, and "molecules"/"atoms"

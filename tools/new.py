@@ -13,6 +13,7 @@ passes the checker. The parts to write are marked TODO, and the checker lists an
 Uses only the Python standard library.
 """
 import argparse
+import datetime
 import json
 import os
 import re
@@ -47,6 +48,8 @@ def write_text(path, text):
 
 def ask(value, prompt, default=None, check=None, required=True):
     """The option's value, or (when it was left out and this is a terminal) ask for it."""
+    if isinstance(value, str) and not value.strip():
+        value = None                     # --title "" is the same as leaving it out
     while value is None:
         if not sys.stdin.isatty():
             if default is not None or not required:
@@ -68,7 +71,15 @@ def ident(kind):
 
 
 def date(v):
-    return None if v is None or DATE.match(v) else "dates look like 2027-01-20 (or 2027-01-20T19:00): got %r" % v
+    if v is None:
+        return None
+    if DATE.match(v):
+        try:
+            datetime.datetime.fromisoformat(v)
+            return None
+        except ValueError:
+            return "%r is not a real date" % v
+    return "dates look like 2027-01-20 (or 2027-01-20T19:00): got %r" % v
 
 
 def course_path(cid):
@@ -122,6 +133,8 @@ def new_unit(a):
             raise Stop(err)
         if v:
             unit[key] = v
+    if unit.get("from") and unit.get("to") and unit["from"] > unit["to"]:
+        raise Stop("the unit ends (%s) before it starts (%s)" % (unit["to"], unit["from"]))
     unit["lessons"] = []
     c.setdefault("units", []).append(unit)
     write(path, c)
@@ -174,6 +187,8 @@ def new_lesson(a):
     if any(lid in u.get("lessons", []) for u in c.get("units", [])):
         raise Stop("%s already lists a lesson %r" % (cid, lid))
     title = ask(a.title, "Title")
+    if not 1 <= a.minutes <= 600:
+        raise Stop("--minutes should be from 1 to 600: got %d" % a.minutes)
     units = c.setdefault("units", [])
     uid = a.unit or (units[-1]["id"] if units else None)
     if not units and not a.unit:

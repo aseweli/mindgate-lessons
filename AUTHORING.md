@@ -13,6 +13,10 @@ Courses:
 | --- | --- | --- | --- |
 | `courses/math1451` | MATH 1451 Calculus I with Applications (TTU, Fall 2026) | Smith, Strauss, Toda, *Calculus*, 8th ed. | Written, timed, **no calculator** → exact answers |
 | `courses/chem1307` | CHEM 1307 Principles of Chemistry I (TTU, Fall 2026) | Vining, Young, Day, Botch, *General Chemistry*, 1st ed. (MindTap) | Online **multiple choice**, calculator + Fact Sheet |
+| `courses/engr1330` | ENGR 1330 Computational Thinking with Data Science (TTU, Fall 2026) | Adhikari, DeNero, *Computational and Inferential Thinking* (free online) | About 40 minutes, **multiple choice**, no AI tools |
+
+To start a new course, unit, lesson or exam, use `python3 tools/new.py` (see [README.md](README.md)). It writes valid
+files with `TODO` where content goes, and the checker lists any `TODO` left.
 
 ---
 
@@ -88,7 +92,7 @@ tangent x^2 at a
 
 ---
 
-## 3. course.json (already written for both courses; edit only to add lessons or fix dates)
+## 3. course.json
 
 ```json
 {
@@ -440,5 +444,8 @@ key is accepted by its own checker, and runs your `tests`. To see the lessons in
 ./run.sh --lessons ../mindgate-lessons
 ```
 
+Point `--lessons` at the full path of this folder (`"$PWD"` when you run `../mindgate/run.sh` from here). While it runs,
+the app reloads the lessons a second or two after you save a file.
+
 Then push to `main`. The app checks for new lessons every 2 hours while it's open, or immediately with
-**Settings → Pull questions**.
+**Settings → Lessons → Check now**.

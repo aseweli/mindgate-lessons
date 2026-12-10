@@ -40,10 +40,13 @@ You are building a complete course for **MindGate**, my study app, from my class
 
    Then stop and wait for my OK.
 4. Once I say OK, work on a new branch:
-   - write `courses/<id>/course.json`, then the lessons, one unit at a time;
-   - add the course id to `mindgate.json`;
+   - start the course with `python3 tools/new.py course <id> ...`, then add each unit, lesson and exam with
+     `tools/new.py unit`, `lesson` and `exam` (see `README.md`). It writes valid skeletons and adds the course to
+     `mindgate.json`;
+   - fill in every `TODO` it leaves, one unit at a time;
    - after every unit, run `python3 ../mindgate/tools/check_content.py .` from the `mindgate-lessons` folder and fix
-     everything it reports.
+     everything it reports, including the warnings about `TODO:` placeholders (`// TODO` comments in starter code are
+     fine).
 5. When the checker passes, push the branch, open a pull request into `main` and merge it. Then tell me:
    - every lesson;
    - every exam with its date;

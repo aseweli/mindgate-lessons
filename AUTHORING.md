@@ -72,12 +72,19 @@ other drawings. Never put the answer to a graded problem in a visual on the same
 | Block | Lines it takes | Good for |
 | --- | --- | --- |
 | ` ```graph ` | `y = x^2 \| label`, `v(t) = 3t - 2`, `x = 2`, `point (1, 0) P`, `shade f from a to b`, `shade f and g from a to b`, `tangent f at a`, `riemann f from 0 to 2 n = 6 mid`, `parametric (cos(t), sin(t)) for t from 0 to 2pi`, `r = 1 + cos(theta)`, `seq 1/n^2 from 1 to 20 \| sums`, `slider a = 1 from 0 to 5 step 0.1`, `x: -2..5`, `y: -3..6`, `xlabel: t (s)`, `ylabel: v (m/s)`, `title: …` | MATH: areas, Riemann sums, tangents, series, polar/parametric. PHYS: x–t, v–t, a–t graphs (sliders for v₀, a) |
+| ` ```graph ` (more) | `taylor sin(x) at 0 n = 5` (adds an n slider), `slope dy/dx = x - y through (0, 1)` plus optional `euler h = 0.5 to 2`, `shade r = 1 + cos(theta) from 0 to pi`, data as `x, y` lines plus `fit linear\|quadratic\|exponential\|power\|log` | MATH 1452: Taylor polynomials, slope fields and Euler's method, polar area. PHYS 1408 labs: best-fit lines with R² |
+| ` ```graph3d ` | `z = x^2 - y^2` (`\| wire`), `curve (cos(t), sin(t), t/4) for t from 0 to 4pi`, `point (1, 0, 0) P`, `vector <1, 2, 2> from (0, 0, 0) v`, `x: -2..2`, `y: …`, `z: …`, sliders | MATH: surfaces, space curves. Drag to rotate, scroll to zoom |
+| ` ```solid ` | `y = sqrt(x)` (a second `y = …` line makes a washer region), `x: 0..4`, `axis: x`, `axis: y = -1`, `axis: x = 2` | MATH 1452: volumes by disks, washers and shells (shows the method, R and r, and the volume) |
+| ` ```molecule ` | a formula: `NH3`, `SF4`, `CO3^2-`; or `center: Xe`, `around: F F F F`, `lone pairs: 2` | CHEM: 3D VSEPR shapes with bond angles |
+| ` ```circuit ` | `F = A'B + AB'` (up to 4 outputs, 8 inputs) | ECE 2372: gate diagrams with clickable inputs |
+| ` ```fsm ` | `S0 -> S1 : 1`, Mealy `S0 -> S1 : 1/0`, Moore `S1 / 1`, `start: S0`, `accept: S2`, `input: 0110` | ECE 2372: state diagrams the student steps through, with a state table |
+| ` ```projectile ` | `v0 = 20`, `angle = 35`, `h = 10`, `g = 9.8` | PHYS 1408: projectile motion with sliders and a time scrubber |
 | ` ```kmap ` | `F = A'B + AB'C` or `F(A,B,C,D) = m(0,2,5,7) + d(1)`; optional `vars A B C D` | ECE 2372: K-maps (2–4 variables; clickable cells, minimal SOP/POS and groups) |
 | ` ```truthtable ` | one or more `F = …` lines (`'` NOT, juxtaposition or `*` AND, `+` OR, `^` XOR; names like `Cin` work) | ECE 2372: truth tables, adders, muxes |
 | ` ```bits ` | `-5 bits 8 signed`, `0x3F bits 8` | ECE 2372 / 2305: binary, hex, two's complement, masks |
 | ` ```wave ` | `clk: 01010101`, `D: 0.11.0..` (`.` repeats), `count[3:0]: 0 1 2 3`, `x`/`z` | ECE 2372: timing diagrams for flip-flops and counters |
-| ` ```vectors ` | `A = <3, 4>`, `B = 5 @ 30` (degrees), `C = A + B \| resultant`, `units m`; add `body` for a free-body diagram (or use ` ```fbd `) | PHYS 1408: vector addition, components, free-body diagrams with the net force |
-| ` ```memory ` | one C declaration per line: `int x = 5`, `int a[3] = {1, 2, 3}`, `int *p = &x`, `int *q = &a[1]`, `char *s = NULL`; `@ 0x7ffc1000` sets an address | ECE 2305: pointers, arrays and addresses |
+| ` ```vectors ` | `A = <3, 4>`, `B = 5 @ 30` (degrees), `C = A + B \| resultant`, `units m`; three components (`<1, 2, 3>` or `3i - 2j + k`) and `C = A x B` draw in 3D; add `body` for a free-body diagram (or use ` ```fbd `) | PHYS 1408: vector addition, components, cross products, free-body diagrams with the net force |
+| ` ```memory ` | one C declaration per line: `int x = 5`, `int a[3] = {1, 2, 3}`, `int *p = &x`, `int *q = &a[1]`, `char *s = NULL`; `struct Node { int val; struct Node *next; }` then `struct Node a = {1, &b}`; `frame main`, `frame swap` and `heap` rows; `@ 0x7ffc1000` sets an address | ECE 2305: pointers, arrays, structs, linked lists, stack frames |
 | ` ```lewis ` | JSON `{"atoms": [{"el": "O", "lp": 2}, …], "bonds": [[0, 1, 2], …], "charge": 0}` | chemistry (same as `lewis_demo`) |
 
 Example (in a `.md` file):
